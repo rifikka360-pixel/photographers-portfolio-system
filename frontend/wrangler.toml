@@ -1,0 +1,5 @@
+name = "photographers-portfolio-system"
+compatibility_date = "2024-06-01"
+
+[assets]
+directory = "."
