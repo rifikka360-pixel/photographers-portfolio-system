@@ -31,3 +31,6 @@ build/
 
 # Cursor
 .cursor/
+
+# Local assets (not versioned)
+images/
