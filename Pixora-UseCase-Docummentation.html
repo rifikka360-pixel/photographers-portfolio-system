@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixora - Project Documentation & Roadmap</title>
+    <style>
+        :root {
+            --primary: #1a202c;
+            --secondary: #4a5568;
+            --accent: #805ad5;
+            --accent-light: #faf5ff;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --code-bg: #edf2f7;
+            --success: #38a169;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .project-badge {
+            display: inline-block;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .meta-info {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tech-card {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .tech-card h4 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .tech-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--bg);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: rgba(0, 0, 0, 0.01);
+        }
+
+        .code-block {
+            background-color: var(--code-bg);
+            padding: 15px;
+            border-radius: 6px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+            border: 1px solid var(--border);
+            white-space: pre;
+        }
+
+        .tip-box {
+            background-color: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            margin: 20px 0;
+        }
+
+        .tip-box h4 {
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .tip-box p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .phase-list li {
+            list-style: none;
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .phase-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            background: var(--success);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .currency-highlight {
+            font-weight: bold;
+            color: #b7791f;
+            background-color: #fefcbf;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="project-badge">School Project Submission Specification</span>
+        <h1>Pixora</h1>
+        <p class="meta-info">Photographer Portfolio & Booking System | Use Case Document & Development Roadmap</p>
+    </header>
+
+    <h2>1. Executive Summary & Project Overview</h2>
+    <p>
+        <strong>Pixora</strong> is a web-based marketplace application custom-designed for the Sri Lankan photography market. The platform bridges the gap between local freelance photographers and potential clients looking to document events. It serves as a dual-user ecosystem where photographers can showcase their creative portfolios, list specialized pricing packages, and manage booking calendars, while customers can search, filter, and request event services.
+    </p>
+    <p>
+        The platform handles all native pricing exclusively using the <span class="currency-highlight">Sri Lankan Rupee (LKR)</span> format. To minimize development overhead for a school-level scope, monetary transactions are logged as offline settlements upon manual photographer confirmation, eliminating complex payment gateway integration while retaining standard production workflows.
+    </p>
+
+    <h2>2. High-Level Technology Stack (100% Free Tier)</h2>
+    <p>The system is intentionally architecturalized around modern, production-grade tools that offer generous, zero-cost development environments perfectly suited for deployment on free hosting pipelines.</p>
+    
+    <div class="tech-grid">
+        <div class="tech-card">
+            <h4>Frontend UI</h4>
+            <p>HTML5, CSS3 (or Tailwind CSS), and Vanilla JavaScript. Fast, clean layout hosted completely free on <strong>Vercel</strong>.</p>
+        </div>
+        <div class="tech-card">
+            <h4>Backend Engine</h4>
+            <p><strong>Python (Flask or FastAPI)</strong>. Lightweight, high-performance API routing layer deployed seamlessly on <strong>Railway</strong> or Render.</p>
+        </div>
+        <div class="tech-card">
+            <h4>Database & Storage</h4>
+            <p><strong>Supabase (PostgreSQL)</strong>. Provides structural data storage and secure file buckets for portfolio image assets.</p>
+        </div>
+        <div class="tech-card">
+            <h4>AI Code Assistant</h4>
+            <p><strong>Cursor Editor</strong>. Utilized to automate boilerplate code generation, system debugging, and basic script composition.</p>
+        </div>
+    </div>
+
+    <h2>3. Use Case Document (UCD)</h2>
+    
+    <h3>3.1 System Actors</h3>
+    <ul>
+        <li><strong>Anonymous Visitor:</strong> Unauthenticated users who navigate public landing pages, search filters, and browse photographer profiles.</li>
+        <li><strong>Registered Customer:</strong> Authenticated end-users capable of placing session bookings, tracking booking statuses, and viewing order history.</li>
+        <li><strong>Registered Photographer:</strong> Authenticated service providers managing their profiles, media asset galleries, operational packages, and incoming client requests.</li>
+    </ul>
+
+    <h3>3.2 Core Use Case Descriptions</h3>
+
+    <h4>Use Case UC-01: User Authentication & Role Provisioning</h4>
+    <p><strong>Description:</strong> Enables visitors to create an account as a designated role (Customer or Photographer) and log in safely to Pixora.</p>
+    <ul>
+        <li><strong>Primary Actor:</strong> Visitor</li>
+        <li><strong>Preconditions:</strong> Visitor must possess a valid, unique email address.</li>
+        <li><strong>Basic Flow:</strong>
+            <ol>
+                <li>Visitor triggers the Registration form and inputs Email, Password, Full Name, District, and Role selection.</li>
+                <li>Pixora validates input syntax and ensures the email is not already registered.</li>
+                <li>The Python backend hashes the password securely and inserts the profile row into the Supabase database.</li>
+                <li>The visitor is redirected to the Login view to establish a secure session.</li>
+            </ol>
+        </li>
+    </ul>
+
+    <h4>Use Case UC-02: Portfolio & Service Package Customization</h4>
+    <p><strong>Description:</strong> Allows a Photographer to curate their digital storefront on Pixora by editing bio data, pricing tiers, and showcase media.</p>
+    <ul>
+        <li><strong>Primary Actor:</strong> Photographer</li>
+        <li><strong>Preconditions:</strong> Photographer must be authenticated and authorized.</li>
+        <li><strong>Basic Flow:</strong>
+            <ol>
+                <li>Photographer accesses their administrative dashboard menu.</li>
+                <li>To add media: Photographer selects image files. The system streams the file bytes to the Supabase <code>portfolio-images</code> bucket and saves the image link to the database.</li>
+                <li>To add packages: Photographer inputs a Package Name, Description, and Price valued in <span class="currency-highlight">Rs. (LKR)</span>.</li>
+                <li>The system saves these records in the database, mapping them directly to the photographer's ID.</li>
+            </ol>
+        </li>
+    </ul>
+
+    <h4>Use Case UC-03: Multi-Criteria Search & Filter Aggregation</h4>
+    <p><strong>Description:</strong> Allows customers to query the Pixora registry using structural domain filters.</p>
+    <ul>
+        <li><strong>Primary Actor:</strong> Customer / Visitor</li>
+        <li><strong>Filters Implemented:</strong>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Filter Type</th>
+                        <th>Underlying System Logic</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nearby Location</strong></td>
+                        <td>Dropdown matching against Sri Lankan districts (e.g., Colombo, Jaffna, Kandy, Galle).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cheapest</strong></td>
+                        <td>Ascending database sort ordered by lowest registered package baseline price.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>High Ranking</strong></td>
+                        <td>Descending database sort based on average user review scores (1-5 Stars).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Most Preferred</strong></td>
+                        <td>Database aggregation sorting by the count of successfully finalized bookings.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </li>
+    </ul>
+
+    <h4>Use Case UC-04: Session Booking Dispatch</h4>
+    <p><strong>Description:</strong> Handles booking requests submitted by a customer for a specific photographer package.</p>
+    <ul>
+        <li><strong>Primary Actor:</strong> Customer</li>
+        <li><strong>Preconditions:</strong> Customer is securely authenticated; target photographer profile is active.</li>
+        <li><strong>Basic Flow:</strong>
+            <ol>
+                <li>Customer navigates to a photographer’s profile and clicks "Book Service".</li>
+                <li>Customer selects a package and specifies a future calendar event date.</li>
+                <li>Pixora initializes a transaction row with a default state parameter of <code>Pending Confirmation</code>.</li>
+                <li>The photographer is notified instantly via their dashboard list.</li>
+            </ol>
+        </li>
+    </ul>
+
+    <h4>Use Case UC-05: Booking Cycle Management</h4>
+    <p><strong>Description:</strong> Gives photographers administrative power to approve or decline pending customer events.</p>
+    <ul>
+        <li><strong>Primary Actor:</strong> Photographer</li>
+        <li><strong>Basic Flow:</strong>
+            <ol>
+                <li>Photographer reviews incoming scheduling entries on their dashboard panel.</li>
+                <li>Photographer clicks either "Accept" or "Decline".</li>
+                <li>Pixora modifies the booking status value to <code>Confirmed</code> or <code>Declined</code>.</li>
+                <li>The customer dashboard updates to mirror the state. Payments are settled directly via physical cash or bank transfers.</li>
+            </ol>
+        </li>
+    </ul>
+
+    <h2>4. Structural Schema Architecture (Supabase)</h2>
+    <p>The student should build out these foundational relational tables directly inside the Supabase table visual constructor:</p>
+
+    <div class="code-block">
+-- 1. PROFILES TABLE
+CREATE TABLE profiles (
+    id UUID REFERENCES auth.users NOT NULL PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    role TEXT CHECK (role IN ('customer', 'photographer')) NOT NULL,
+    district TEXT NOT NULL, -- e.g., 'Jaffna', 'Colombo'
+    bio TEXT,
+    average_rating NUMERIC DEFAULT 5.0
+);
+
+-- 2. PACKAGES TABLE
+CREATE TABLE packages (
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    photographer_id UUID REFERENCES profiles(id) ON DELETE CASCADE,
+    package_name TEXT NOT NULL,
+    description TEXT,
+    price_lkr NUMERIC NOT NULL -- Currency stored strictly as a numeric integer/float
+);
+
+-- 3. BOOKINGS TABLE
+CREATE TABLE bookings (
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    customer_id UUID REFERENCES profiles(id),
+    photographer_id UUID REFERENCES profiles(id),
+    package_id BIGINT REFERENCES packages(id),
+    event_date DATE NOT NULL,
+    status TEXT CHECK (status IN ('Pending', 'Confirmed', 'Declined')) DEFAULT 'Pending'
+);
+    </div>
+
+    <h2>5. Implementation Timeline & Roadmap</h2>
+    <p>This phase-based schedule ensures a clean, modular build cycle, guiding the student toward producing a fully operational project within 5 weeks.</p>
+    
+    <ol class="phase-list">
+        <li>
+            <strong>Phase 1: Cloud Provisioning & Data Schema (Week 1)</strong>
+            <p>Create free tier accounts on Supabase, GitHub, and Vercel. Provision the tables inside Supabase using the graphical editor interface. Set up a public storage bucket named <code>portfolio-images</code> for photographer uploads.</p>
+        </li>
+        <li>
+            <strong>Phase 2: Python Backend Development with Cursor (Week 2)</strong>
+            <p>Initialize a local Python directory setup. Scaffold a framework configuration using Flask or FastAPI. Install the official client driver using <code>pip install supabase</code>. Use Cursor shortcuts to compose routes for data fetching and login logic.</p>
+        </li>
+        <li>
+            <strong>Phase 3: Frontend Interface Generation (Week 3)</strong>
+            <p>Construct static web views: <code>index.html</code>, <code>login.html</code>, <code>photographer-dashboard.html</code>, and <code>customer-dashboard.html</code>. Integrate JavaScript <code>fetch()</code> client functions to link button interactions directly to the local Python API ports.</p>
+        </li>
+        <li>
+            <strong>Phase 4: Filter Optimization & Logic (Week 4)</strong>
+            <p>Incorporate the core marketplace sorting rules. Program simple query parameters within the Python endpoints (e.g., filtering database profiles matching the user's selected district dropdown). Apply basic validation ensuring inputs aren't blank.</p>
+        </li>
+        <li>
+            <strong>Phase 5: Automated Cloud Deployment Pipelines (Week 5)</strong>
+            <p>Push local frontend repository folders directly to GitHub, importing them into Vercel for continuous hosting. Deploy the Python backend application on Railway or Render. Reconfigure frontend JavaScript code to reference the live production URLs.</p>
+        </li>
+    </ol>
+
+    <div class="tip-box">
+        <h4>💡 Practical Cursor Prompt for the Student</h4>
+        <p>To write backend routes quickly, the student can type this directly into Cursor's chat window:</p>
+        <p style="margin-top: 5px; font-style: italic; font-size: 0.9rem; color: var(--secondary);">
+            "I am building a project called Pixora. Help me write a lightweight Python Flask route that filters a Supabase table named 'profiles' based on a 'district' dropdown value sent from the front-end."
+        </p>
+    </div>
+
+    <h2>6. Strategic Tips for High Academic Grading</h2>
+    <ul>
+        <li><strong>Security Focus:</strong> Highlight password encryption. Mention in the project write-up that user passwords are data-protected via cryptography filters (using secure tools like <code>bcrypt</code> or <code>werkzeug.security</code>).</li>
+        <li><strong>Data Integrity Boundaries:</strong> Implement basic limits on form values—forcing cost textboxes to only accept numbers, and making dates future-only. Evaluators love robust form handling.</li>
+        <li><strong>Future Expandability Roadmap:</strong> Conclude the project presentation by highlighting scalability: <em>"Subsequent development iterations of Pixora will easily scale to include automated web hook triggers connecting to local LKR payment gateways such as PayHere or WebXpay."</em> This shows top-tier design capability.</li>
+    </ul>
+</div>
+
+</body>
+</html>

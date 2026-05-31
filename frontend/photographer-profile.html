@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photographer Profile — Pixora</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'hero-enter': 'heroEnter 0.7s ease-out forwards',
+            'tab-enter': 'tabEnter 0.45s ease-out forwards',
+            'shimmer': 'shimmer 2.5s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+            'badge-pulse': 'badgePulse 2s ease-in-out infinite',
+          },
+          keyframes: {
+            heroEnter: {
+              '0%': { opacity: '0', transform: 'translateY(20px) scale(0.98)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            tabEnter: {
+              '0%': { opacity: '0', transform: 'translateY(16px) scale(0.97)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            shimmer: {
+              '0%, 100%': { boxShadow: '0 4px 20px rgba(0,123,255,0.3)' },
+              '50%': { boxShadow: '0 4px 32px rgba(157,80,187,0.55), 0 0 0 4px rgba(157,80,187,0.12)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(0,123,255,0.35), 0 0 24px rgba(157,80,187,0.25)' },
+              '50%': { boxShadow: '0 0 0 6px rgba(0,123,255,0), 0 0 36px rgba(157,80,187,0.45)' },
+            },
+            badgePulse: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0.75' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/pixora-logo.jpeg" type="image/jpeg">
+</head>
+<body class="profile-page min-h-screen">
+
+  <nav class="profile-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/pixora-logo.jpeg" alt="Pixora" class="h-10 w-10 rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <span class="text-xl font-bold pixora-gradient-text tracking-tight">Pixora</span>
+      </a>
+      <div id="nav-auth" class="flex items-center gap-4"></div>
+    </div>
+  </nav>
+
+  <div id="profile-loading" class="flex flex-col items-center justify-center py-32 gap-4">
+    <div class="spinner"></div>
+    <p class="text-sm text-stone-500 tracking-wide">Loading portfolio…</p>
+  </div>
+
+  <main id="profile-content" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+
+    <div id="profile-alert" class="alert hidden mb-6"></div>
+
+    <!-- Cinematic Hero Header -->
+    <header class="profile-hero animate-hero-enter">
+      <div class="profile-hero-bg"></div>
+      <div class="profile-hero-inner">
+        <div class="profile-hero-identity">
+          <div id="hero-avatar-wrap" class="profile-hero-avatar-wrap hidden">
+            <div class="profile-hero-avatar-ring"></div>
+            <img id="hero-avatar" src="" alt="" class="profile-hero-avatar">
+          </div>
+          <div id="hero-avatar-placeholder" class="profile-hero-avatar-wrap profile-hero-avatar-placeholder">
+            <span aria-hidden="true">📸</span>
+          </div>
+          <div class="profile-hero-text">
+            <p class="profile-eyebrow">Professional Photographer</p>
+            <h1 id="profile-name" class="profile-name"></h1>
+            <div class="profile-meta">
+              <span class="profile-location-badge">
+                <svg class="profile-location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span id="profile-district"></span>
+              </span>
+              <span id="profile-rating" class="profile-rating" aria-label="Rating"></span>
+            </div>
+          </div>
+        </div>
+        <button id="book-btn" type="button" class="profile-book-cta animate-shimmer">
+          <span class="profile-book-cta-shine" aria-hidden="true"></span>
+          Book Service
+          <svg class="profile-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="profile-tabs" role="tablist" aria-label="Profile sections">
+      <button type="button" class="profile-tab-btn active" data-tab="gallery" role="tab" aria-selected="true" aria-controls="tab-gallery">
+        <span class="profile-tab-icon" aria-hidden="true">📷</span>
+        Gallery
+      </button>
+      <button type="button" class="profile-tab-btn" data-tab="packages" role="tab" aria-selected="false" aria-controls="tab-packages">
+        <span class="profile-tab-icon" aria-hidden="true">💰</span>
+        Packages &amp; Pricing
+      </button>
+      <button type="button" class="profile-tab-btn" data-tab="about" role="tab" aria-selected="false" aria-controls="tab-about">
+        <span class="profile-tab-icon" aria-hidden="true">👤</span>
+        About &amp; Bio
+      </button>
+      <button type="button" class="profile-tab-btn" data-tab="book" role="tab" aria-selected="false" aria-controls="tab-book">
+        <span class="profile-tab-icon" aria-hidden="true">📅</span>
+        Book Now
+      </button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <div class="profile-tab-panels">
+
+      <!-- Gallery -->
+      <section id="tab-gallery" class="tab-panel tab-panel--active" role="tabpanel" aria-labelledby="tab-gallery-label">
+        <div class="tab-panel-header">
+          <h2 class="tab-panel-title">Portfolio Gallery</h2>
+          <p class="tab-panel-subtitle">A curated selection of recent work — click any image to explore</p>
+        </div>
+        <div id="portfolio-grid" class="masonry-grid"></div>
+      </section>
+
+      <!-- Packages -->
+      <section id="tab-packages" class="tab-panel hidden" role="tabpanel">
+        <div class="tab-panel-header">
+          <h2 class="tab-panel-title">Packages &amp; Pricing</h2>
+          <p class="tab-panel-subtitle">Choose the perfect coverage — select a package to book instantly</p>
+        </div>
+        <div id="packages-list" class="packages-grid"></div>
+      </section>
+
+      <!-- About -->
+      <section id="tab-about" class="tab-panel hidden" role="tabpanel">
+        <div class="tab-panel-header">
+          <h2 class="tab-panel-title">About the Photographer</h2>
+          <p class="tab-panel-subtitle">Get to know the artist behind the lens</p>
+        </div>
+        <div class="about-layout">
+          <div class="about-photo-wrap">
+            <div id="about-photo-placeholder" class="about-photo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Profile Photo</span>
+            </div>
+            <img id="profile-photo" src="" alt="Photographer profile" class="about-profile-photo hidden">
+          </div>
+          <div class="about-bio-wrap">
+            <h3 class="about-bio-heading">Biography</h3>
+            <div id="profile-bio" class="about-bio-text"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Book Now -->
+      <section id="tab-book" class="tab-panel hidden" role="tabpanel">
+        <div class="tab-panel-header tab-panel-header--center">
+          <h2 class="tab-panel-title">Book a Session</h2>
+          <p class="tab-panel-subtitle">Request your preferred date and package — we'll confirm shortly</p>
+        </div>
+
+        <div class="booking-flow-card">
+          <!-- Step indicators -->
+          <div class="booking-steps" aria-hidden="true">
+            <div class="booking-step booking-step--active">
+              <span class="booking-step-num">1</span>
+              <span class="booking-step-label">Date</span>
+            </div>
+            <div class="booking-step-line"></div>
+            <div class="booking-step booking-step--active">
+              <span class="booking-step-num">2</span>
+              <span class="booking-step-label">Package</span>
+            </div>
+            <div class="booking-step-line"></div>
+            <div class="booking-step">
+              <span class="booking-step-num">3</span>
+              <span class="booking-step-label">Confirm</span>
+            </div>
+          </div>
+
+          <div id="booking-alert" class="alert alert-error hidden"></div>
+
+          <form id="booking-form" class="booking-form">
+            <div class="booking-field">
+              <label class="form-label" for="booking-date">Event Date</label>
+              <div class="booking-date-row">
+                <input type="date" id="booking-date" class="form-input booking-input" required>
+                <div class="booking-fast-response animate-badge-pulse" role="status">
+                  <span class="booking-fast-response-icon">⚡</span>
+                  <span><strong>Fast Response:</strong> Typically responds within 24 hours</span>
+                </div>
+              </div>
+              <p id="booking-date-error" class="booking-field-error hidden">Please select today or a future date.</p>
+            </div>
+
+            <div class="booking-field">
+              <label class="form-label" for="booking-package">Select Package</label>
+              <select id="booking-package" class="form-input booking-input" required>
+                <option value="">Choose a package…</option>
+              </select>
+            </div>
+
+            <div class="booking-field">
+              <label class="form-label" for="booking-notes">Special Notes <span class="booking-optional">(optional)</span></label>
+              <textarea id="booking-notes" class="form-input booking-input booking-textarea" rows="4" placeholder="Share venue details, preferred style, or any special requests…"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary booking-submit">
+              Submit Booking Request
+              <svg class="w-4 h-4 ml-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </button>
+          </form>
+
+          <p class="booking-disclaimer">Payment is handled offline after the photographer confirms your booking. All prices in LKR (Rs.).</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Premium Gallery Lightbox -->
+  <div id="lightbox" class="lightbox lightbox--premium hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-backdrop"></div>
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close preview">&times;</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</button>
+    <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Portfolio preview" class="lightbox-img">
+    </div>
+    <p id="lightbox-counter" class="lightbox-counter"></p>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

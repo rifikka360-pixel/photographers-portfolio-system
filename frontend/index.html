@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixora — Find Photographers in Sri Lanka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'hero-slide-up': 'heroSlideUp 0.8s ease-out forwards',
+            'hero-slide-up-delay': 'heroSlideUp 0.8s ease-out 0.15s forwards',
+            'hero-slide-up-delay-2': 'heroSlideUp 0.8s ease-out 0.3s forwards',
+            'card-fade-in': 'cardFadeIn 0.55s ease-out forwards',
+            'grid-fade-in': 'gridFadeIn 0.5s ease-out forwards',
+          },
+          keyframes: {
+            heroSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(28px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            cardFadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(20px) scale(0.97)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            gridFadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/pixora-logo.jpeg" type="image/jpeg">
+</head>
+<body class="home-page page-layout">
+
+  <!-- Navbar -->
+  <nav class="home-nav sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 group">
+        <img src="assets/pixora-logo.jpeg" alt="Pixora" class="h-10 w-10 rounded-lg object-cover transition-transform duration-300 group-hover:scale-105">
+        <span class="text-xl font-bold pixora-gradient-text">Pixora</span>
+      </a>
+      <div id="nav-auth" class="flex items-center gap-4"></div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+
+    <!-- Cinematic Hero -->
+    <section class="home-hero">
+      <div class="home-hero-collage" aria-hidden="true">
+        <div class="home-collage-cell home-collage-cell--1"></div>
+        <div class="home-collage-cell home-collage-cell--2"></div>
+        <div class="home-collage-cell home-collage-cell--3"></div>
+        <div class="home-collage-cell home-collage-cell--4"></div>
+        <div class="home-collage-cell home-collage-cell--5"></div>
+        <div class="home-collage-cell home-collage-cell--6"></div>
+        <div class="home-collage-cell home-collage-cell--7"></div>
+        <div class="home-collage-cell home-collage-cell--8"></div>
+      </div>
+      <div class="home-hero-overlay"></div>
+
+      <div class="home-hero-content max-w-4xl mx-auto px-4 text-center">
+        <p class="home-hero-eyebrow opacity-0 animate-hero-slide-up">Sri Lanka's Creative Marketplace</p>
+        <h1 class="home-hero-title opacity-0 animate-hero-slide-up-delay">
+          Find Your Perfect<br><span class="home-hero-title-accent">Photographer</span>
+        </h1>
+        <p class="home-hero-subtitle opacity-0 animate-hero-slide-up-delay-2">Sri Lanka's marketplace for event photography</p>
+        <p class="home-hero-currency opacity-0 animate-hero-slide-up-delay-2">All prices in Sri Lankan Rupees (LKR)</p>
+      </div>
+
+      <!-- Floating Glass Search Bar -->
+      <div class="home-search-float max-w-6xl mx-auto px-4">
+        <div class="home-search-glass">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="form-label home-filter-label" for="filter-district">District</label>
+              <select id="filter-district" class="form-input home-filter-input"></select>
+            </div>
+            <div>
+              <label class="form-label home-filter-label" for="filter-sort">Sort By</label>
+              <select id="filter-sort" class="form-input home-filter-input">
+                <option value="high_ranking">High Ranking</option>
+                <option value="cheapest">Cheapest</option>
+                <option value="most_preferred">Most Preferred</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button id="search-btn" type="button" class="btn-primary home-search-btn w-full">
+                Search Photographers
+                <svg class="w-4 h-4 ml-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="max-w-6xl mx-auto px-4 pb-10 home-results-section">
+
+      <!-- Quick Category Badges -->
+      <div class="home-quick-badges" id="quick-badges">
+        <button type="button" class="home-badge" data-district="Colombo">
+          <span class="home-badge-icon">🏙️</span> Colombo
+        </button>
+        <button type="button" class="home-badge" data-district="Kandy">
+          <span class="home-badge-icon">⛰️</span> Kandy
+        </button>
+        <button type="button" class="home-badge" data-district="Jaffna">
+          <span class="home-badge-icon">🌴</span> Jaffna
+        </button>
+        <button type="button" class="home-badge" data-district="Galle">
+          <span class="home-badge-icon">🏖️</span> Galle
+        </button>
+        <button type="button" class="home-badge home-badge--all" data-district="">
+          <span class="home-badge-icon">✨</span> All Districts
+        </button>
+      </div>
+
+      <div class="home-results-header">
+        <h2 class="home-results-title">Photographers</h2>
+        <p id="results-count" class="home-results-count"></p>
+      </div>
+
+      <div id="search-loading" class="flex flex-col items-center justify-center py-16 gap-3">
+        <div class="spinner"></div>
+        <p class="text-sm text-gray-500">Discovering talent…</p>
+      </div>
+
+      <div id="search-empty" class="home-empty-state hidden">
+        <div class="home-empty-icon">🔍</div>
+        <h3 class="home-empty-title">No photographers found</h3>
+        <p id="search-empty-message" class="home-empty-text">Try adjusting your filters to discover more talent across Sri Lanka.</p>
+        <button type="button" id="reset-filters-btn" class="btn-primary mt-6">Reset Filters</button>
+      </div>
+
+      <div id="photographers-grid" class="home-photographers-grid"></div>
+
+      <div id="search-load-more" class="hidden flex justify-center py-8">
+        <div class="spinner"></div>
+      </div>
+
+      <div id="scroll-sentinel" class="h-1" aria-hidden="true"></div>
+
+      <p id="search-end" class="hidden home-end-message">You've seen all photographers ✨</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="home-footer mt-auto">
+    <p>&copy; 2026 Pixora — Photographer Marketplace for Sri Lanka</p>
+    <p class="mt-1">Payments handled offline (cash or bank transfer)</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

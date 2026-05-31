@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard — Pixora</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+            'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
+            'glow-emerald': 'glowEmerald 2s ease-in-out infinite',
+          },
+          keyframes: {
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            pulseSoft: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(251, 191, 36, 0.35)' },
+              '50%': { boxShadow: '0 0 0 8px rgba(251, 191, 36, 0)' },
+            },
+            glowEmerald: {
+              '0%, 100%': { boxShadow: '0 0 12px rgba(16, 185, 129, 0.35)' },
+              '50%': { boxShadow: '0 0 20px rgba(16, 185, 129, 0.55)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/pixora-logo.jpeg" type="image/jpeg">
+</head>
+<body class="customer-dashboard min-h-screen" id="customer-bookings-page">
+
+  <nav class="customer-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="assets/pixora-logo.jpeg" alt="Pixora" class="h-10 w-10 rounded-lg object-cover">
+        <span class="text-xl font-bold pixora-gradient-text">Pixora</span>
+      </a>
+      <div id="nav-auth" class="flex items-center gap-4"></div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 pb-16">
+
+    <!-- Hero Section -->
+    <section class="customer-hero mt-8 mb-8 animate-fade-in">
+      <div class="customer-hero-inner">
+        <div class="customer-hero-glow"></div>
+        <div class="relative z-10">
+          <p class="customer-hero-eyebrow">Your Photography Hub</p>
+          <h1 id="customer-greeting" class="customer-hero-title">Welcome back! ✨</h1>
+          <p class="customer-hero-subtitle">Track sessions, explore talent, and manage your account — all in one place.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="metric-card metric-card--blue opacity-0 animate-slide-up" style="animation-delay: 0.1s">
+        <div class="metric-card-icon">📅</div>
+        <p class="metric-card-label">Total Bookings</p>
+        <p id="metric-total-bookings" class="metric-card-value">—</p>
+      </div>
+      <div class="metric-card metric-card--purple opacity-0 animate-slide-up" style="animation-delay: 0.2s">
+        <div class="metric-card-icon">✅</div>
+        <p class="metric-card-label">Confirmed Events</p>
+        <p id="metric-confirmed" class="metric-card-value">—</p>
+      </div>
+      <div class="metric-card metric-card--emerald opacity-0 animate-slide-up" style="animation-delay: 0.3s">
+        <div class="metric-card-icon">💰</div>
+        <p class="metric-card-label">Total Invested</p>
+        <p id="metric-invested" class="metric-card-value">—</p>
+      </div>
+    </section>
+
+    <div id="dashboard-alert" class="alert hidden mb-6"></div>
+
+    <!-- Tab Navigation -->
+    <div class="customer-tabs mb-8">
+      <button class="customer-tab-btn active" data-tab="tab-bookings">
+        <span class="customer-tab-icon">📅</span>
+        My Bookings
+      </button>
+      <button class="customer-tab-btn" data-tab="tab-explore">
+        <span class="customer-tab-icon">🔍</span>
+        Explore Photographers
+      </button>
+      <button class="customer-tab-btn" data-tab="tab-preferences">
+        <span class="customer-tab-icon">⚙️</span>
+        Account Preferences
+      </button>
+    </div>
+
+    <!-- Tab: My Bookings -->
+    <div id="tab-bookings" class="tab-panel customer-tab-panel">
+
+      <!-- Search & Filter Bar -->
+      <div class="customer-filter-bar mb-6">
+        <div class="customer-search-wrap">
+          <svg class="customer-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            type="search"
+            id="booking-search"
+            class="customer-search-input"
+            placeholder="Search by photographer name…"
+            autocomplete="off"
+          >
+        </div>
+        <div class="customer-status-filters" id="status-filters">
+          <button class="status-filter-btn active" data-status="All">All</button>
+          <button class="status-filter-btn" data-status="Pending">Pending</button>
+          <button class="status-filter-btn" data-status="Confirmed">Confirmed</button>
+          <button class="status-filter-btn" data-status="Declined">Declined</button>
+        </div>
+      </div>
+
+      <div id="bookings-loading" class="flex flex-col items-center justify-center py-16">
+        <div class="spinner mb-4"></div>
+        <p class="text-sm text-gray-500">Loading your bookings…</p>
+      </div>
+
+      <div id="bookings-empty" class="customer-empty hidden">
+        <div class="customer-empty-icon">📷</div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">No bookings yet</h3>
+        <p class="text-gray-500 mb-6 max-w-sm mx-auto">Discover talented photographers across Sri Lanka and book your first session.</p>
+        <a href="index.html" class="btn-primary inline-flex items-center gap-2">
+          Find Photographers
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      </div>
+
+      <div id="bookings-filter-empty" class="customer-empty hidden">
+        <div class="customer-empty-icon">🔎</div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">No matching bookings</h3>
+        <p class="text-gray-500 mb-4">Try adjusting your search or filter criteria.</p>
+        <button id="clear-filters-btn" class="btn-outline text-sm">Clear Filters</button>
+      </div>
+
+      <div id="bookings-list" class="customer-bookings-timeline space-y-5"></div>
+    </div>
+
+    <!-- Tab: Explore -->
+    <div id="tab-explore" class="tab-panel customer-tab-panel hidden">
+      <div class="explore-hero-card">
+        <div class="explore-hero-content">
+          <h2 class="explore-hero-title">Discover Your Next Photographer</h2>
+          <p class="explore-hero-text">Browse portfolios, compare packages, and book sessions across all 25 districts of Sri Lanka.</p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <a href="index.html" class="btn-primary inline-flex items-center gap-2">
+              Browse All Photographers
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="explore-hero-visual">
+          <div class="explore-visual-card explore-visual-card--1">🎭 Events</div>
+          <div class="explore-visual-card explore-visual-card--2">💒 Weddings</div>
+          <div class="explore-visual-card explore-visual-card--3">👶 Portraits</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        <div class="explore-tip-card">
+          <span class="explore-tip-icon">⭐</span>
+          <h4 class="font-semibold mb-1">Top Rated</h4>
+          <p class="text-sm text-gray-500">Sort by ranking to find the most trusted photographers.</p>
+        </div>
+        <div class="explore-tip-card">
+          <span class="explore-tip-icon">📍</span>
+          <h4 class="font-semibold mb-1">Local Talent</h4>
+          <p class="text-sm text-gray-500">Filter by district to find photographers near you.</p>
+        </div>
+        <div class="explore-tip-card">
+          <span class="explore-tip-icon">💵</span>
+          <h4 class="font-semibold mb-1">Transparent Pricing</h4>
+          <p class="text-sm text-gray-500">All packages shown in LKR — no hidden fees.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Account Preferences -->
+    <div id="tab-preferences" class="tab-panel customer-tab-panel hidden">
+      <div class="preferences-card">
+        <div class="preferences-header">
+          <h2 class="preferences-title">Account Preferences</h2>
+          <p class="preferences-subtitle">Update your profile details and contact information.</p>
+        </div>
+
+        <div id="preferences-alert" class="alert hidden mb-6"></div>
+
+        <form id="customer-profile-form" class="preferences-form">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="form-label" for="customer-full-name">Full Name</label>
+              <input type="text" id="customer-full-name" name="full_name" class="form-input customer-form-input" required placeholder="Your full name">
+            </div>
+            <div>
+              <label class="form-label" for="customer-email">Email Address</label>
+              <input type="email" id="customer-email" name="email" class="form-input customer-form-input bg-gray-50" readonly>
+              <p class="text-xs text-gray-400 mt-1">Contact support to change your email.</p>
+            </div>
+            <div class="md:col-span-2">
+              <label class="form-label" for="customer-district">Home District</label>
+              <select id="customer-district" name="district" class="form-input customer-form-input" required></select>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center gap-3">
+            <button type="submit" class="btn-primary" id="customer-profile-save-btn">Save Changes</button>
+            <span id="preferences-saving" class="text-sm text-gray-400 hidden">Saving…</span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

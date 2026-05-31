@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Pixora</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/pixora-logo.jpeg" type="image/jpeg">
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <nav class="bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <a href="index.html" class="flex items-center gap-2 w-fit">
+        <img src="assets/pixora-logo.jpeg" alt="Pixora" class="h-10 w-10 rounded-lg">
+        <span class="text-xl font-bold pixora-gradient-text">Pixora</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="card w-full max-w-md p-8">
+      <h1 class="text-2xl font-bold text-center mb-2">Create Account</h1>
+      <p class="text-gray-500 text-center mb-6">Join Pixora as a customer or photographer</p>
+
+      <div id="form-alert" class="alert alert-error hidden"></div>
+
+      <form id="register-form" onsubmit="handleRegister(event)">
+        <div class="mb-4">
+          <label class="form-label" for="full_name">Full Name</label>
+          <input type="text" id="full_name" name="full_name" class="form-input" required placeholder="Your full name">
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" id="email" name="email" class="form-input" required placeholder="you@example.com">
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" name="password" class="form-input" required minlength="8" placeholder="Min. 8 characters">
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="district">District</label>
+          <select id="district" name="district" class="form-input" required></select>
+        </div>
+        <div class="mb-6">
+          <label class="form-label">I am a...</label>
+          <div class="flex gap-4 mt-2">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="role" value="customer" required checked class="accent-blue-600">
+              <span>Customer</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="role" value="photographer" class="accent-blue-600">
+              <span>Photographer</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full">Create Account</button>
+      </form>
+
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Already have an account? <a href="login.html" class="text-blue-600 font-medium hover:underline">Login</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      populateDistricts('district')
+      if (isLoggedIn()) {
+        const user = getUser()
+        window.location.href = user.role === 'photographer' ? 'photographer-dashboard.html' : 'customer-dashboard.html'
+      }
+    })
+  </script>
+</body>
+</html>
