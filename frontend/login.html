@@ -52,7 +52,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       if (isLoggedIn()) {
         const user = getUser()
-        window.location.href = user.role === 'photographer' ? 'photographer-dashboard.html' : 'customer-dashboard.html'
+        window.location.href = getPostLoginUrl(user.role)
       }
     })
   </script>

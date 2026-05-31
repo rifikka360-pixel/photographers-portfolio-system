@@ -89,6 +89,16 @@ function getMinDate () {
   return new Date().toISOString().split('T')[0]
 }
 
+function getPostLoginUrl (role) {
+  if (role === 'photographer') return 'photographer-dashboard.html'
+  return 'index.html'
+}
+
+function getDashboardUrl (role) {
+  if (role === 'photographer') return 'photographer-dashboard.html'
+  return 'customer-dashboard.html'
+}
+
 function requireAuth (allowedRoles = []) {
   if (!isLoggedIn()) {
     window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search)
@@ -96,7 +106,7 @@ function requireAuth (allowedRoles = []) {
   }
   const user = getUser()
   if (allowedRoles.length && !allowedRoles.includes(user.role)) {
-    window.location.href = user.role === 'photographer' ? 'photographer-dashboard.html' : 'customer-dashboard.html'
+    window.location.href = getDashboardUrl(user.role)
     return false
   }
   return true
@@ -108,7 +118,7 @@ function updateNavbar () {
 
   const user = getUser()
   if (user) {
-    const dashUrl = user.role === 'photographer' ? 'photographer-dashboard.html' : 'customer-dashboard.html'
+    const dashUrl = getDashboardUrl(user.role)
     navAuth.innerHTML = `
       <a href="${dashUrl}" class="text-sm font-medium text-gray-700 hover:text-blue-600">Dashboard</a>
       <button id="logout-btn" class="text-sm font-medium text-gray-500 hover:text-red-500">Logout</button>

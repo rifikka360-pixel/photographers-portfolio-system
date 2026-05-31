@@ -69,10 +69,8 @@ async function handleLogin (e) {
 
     if (redirect) {
       window.location.href = redirect
-    } else if (result.user.role === 'photographer') {
-      window.location.href = 'photographer-dashboard.html'
     } else {
-      window.location.href = 'customer-dashboard.html'
+      window.location.href = getPostLoginUrl(result.user.role)
     }
   } catch (err) {
     showAlert('form-alert', err.message)
