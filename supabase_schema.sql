@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS profiles (
     bio TEXT DEFAULT '',
     profile_image_url TEXT DEFAULT '',
     average_rating NUMERIC DEFAULT 5.0,
+    is_active BOOLEAN DEFAULT true,
+    deactivated_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 

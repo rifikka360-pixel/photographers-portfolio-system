@@ -2,6 +2,7 @@ from flask import Blueprint, jsonify, request
 
 from middleware.auth import require_auth, require_role
 from utils.constants import ALLOWED_IMAGE_EXTENSIONS, VALID_SORTS
+from utils.account import is_profile_active
 from utils.supabase_client import get_supabase, get_supabase_admin
 from utils.validators import is_positive_price, is_valid_district, is_valid_full_name
 
@@ -23,7 +24,8 @@ def _build_photographer_card(profile, packages, portfolio, bookings):
     'average_rating': float(profile.get('average_rating') or 5.0),
     'starting_from_lkr': starting_from,
     'confirmed_bookings_count': confirmed_count,
-    'thumbnail_url': thumbnail
+    'thumbnail_url': thumbnail,
+    'is_active': is_profile_active(profile)
   }
 
 
@@ -52,7 +54,10 @@ def search_photographers():
     query = query.eq('district', district)
 
   profiles_result = query.execute()
-  photographers = profiles_result.data or []
+  photographers = [
+    p for p in (profiles_result.data or [])
+    if is_profile_active(p)
+  ]
 
   cards = []
   for profile in photographers:
@@ -98,7 +103,7 @@ def get_photographer(photographer_id):
     'id', photographer_id
   ).eq('role', 'photographer').single().execute()
 
-  if not profile.data:
+  if not profile.data or not is_profile_active(profile.data):
     return jsonify({'error': 'Photographer not found'}), 404
 
   return jsonify({'photographer': profile.data})

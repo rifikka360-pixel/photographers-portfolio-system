@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, request
 
 from middleware.auth import require_role
+from utils.account import is_profile_active
 from utils.supabase_client import get_supabase_admin
 from utils.validators import is_future_or_today, is_valid_district, is_valid_full_name
 
@@ -52,12 +53,12 @@ def create_booking():
 
   supabase = get_supabase_admin()
 
-  photographer = supabase.table('profiles').select('id').eq(
+  photographer = supabase.table('profiles').select('id, is_active').eq(
     'id', photographer_id
   ).eq('role', 'photographer').single().execute()
 
-  if not photographer.data:
-    return jsonify({'error': 'Photographer not found'}), 404
+  if not photographer.data or not is_profile_active(photographer.data):
+    return jsonify({'error': 'Photographer not found or unavailable'}), 404
 
   package = supabase.table('packages').select('*').eq(
     'id', package_id

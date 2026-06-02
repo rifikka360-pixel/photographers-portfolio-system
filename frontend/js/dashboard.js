@@ -570,6 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (requireAuth(['customer'])) {
       initCustomerDashboard()
       document.getElementById('customer-profile-form')?.addEventListener('submit', handleCustomerProfileUpdate)
+      document.getElementById('deactivate-account-btn')?.addEventListener('click', handleDeactivateAccount)
     }
   }
 
@@ -584,6 +585,23 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('profile-photo-remove-btn')?.addEventListener('click', handleProfilePhotoRemove)
       document.getElementById('portfolio-form')?.addEventListener('submit', handlePortfolioUpload)
       document.getElementById('package-form')?.addEventListener('submit', handlePackageCreate)
+      document.getElementById('deactivate-account-btn')?.addEventListener('click', handleDeactivateAccount)
     }
   }
 })
+
+async function handleDeactivateAccount () {
+  const alertId = document.getElementById('preferences-alert')
+    ? 'preferences-alert'
+    : 'profile-alert'
+
+  try {
+    await deactivateAccount()
+  } catch (err) {
+    if (document.getElementById('dashboard-alert')) {
+      showAlert('dashboard-alert', err.message)
+    } else {
+      showAlert(alertId, err.message)
+    }
+  }
+}

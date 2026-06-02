@@ -49,7 +49,18 @@ async function apiRequest (path, options = {}) {
   }
 
   if (!response.ok) {
-    const message = typeof data === 'object' ? (data.error || data.message || 'Request failed') : data
+    let message = 'Request failed'
+    if (typeof data === 'object' && data !== null) {
+      message = data.error || data.message || message
+    } else if (typeof data === 'string') {
+      if (data.includes('Method Not Allowed') || response.status === 405) {
+        message = 'Server error (405). Restart the backend server and try again.'
+      } else if (data.trim().startsWith('<')) {
+        message = `Request failed (${response.status}). Check that the API server is running.`
+      } else {
+        message = data
+      }
+    }
     throw new Error(message)
   }
 

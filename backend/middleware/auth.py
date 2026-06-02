@@ -2,6 +2,7 @@ from functools import wraps
 
 from flask import jsonify, request
 
+from utils.account import is_profile_active
 from utils.jwt_utils import decode_access_token
 from utils.supabase_client import get_supabase_admin
 
@@ -27,6 +28,9 @@ def get_current_user():
     admin = get_supabase_admin()
     profile = admin.table('profiles').select('*').eq('id', user_id).single().execute()
     if not profile.data:
+      return None
+
+    if not is_profile_active(profile.data):
       return None
 
     return {

@@ -52,7 +52,11 @@ async function fetchPhotographers (page, append = false) {
     updateResultsCount()
     updateQuickBadges(district)
 
-    if (!append && !data.photographers.length) {
+    const activePhotographers = data.photographers.filter(
+      p => p.is_active !== false
+    )
+
+    if (!append && !activePhotographers.length) {
       showEmptyState(district)
       hasMore = false
       grid.classList.remove('home-grid--fading')
@@ -65,15 +69,20 @@ async function fetchPhotographers (page, append = false) {
       setTimeout(() => grid.classList.remove('animate-grid-fade-in'), 500)
     }
 
-    data.photographers.forEach(p => {
+    activePhotographers.forEach(p => {
       grid.appendChild(createPhotographerCard(p, cardIndex))
       cardIndex++
     })
 
-    hasMore = data.has_more
+    if (!append) {
+      totalResults = activePhotographers.length
+      updateResultsCount()
+    }
+
+    hasMore = data.has_more && activePhotographers.length > 0
     currentPage = page
 
-    if (!hasMore && data.total > 0) {
+    if (!hasMore && activePhotographers.length > 0) {
       endMsg?.classList.remove('hidden')
     } else {
       endMsg?.classList.add('hidden')

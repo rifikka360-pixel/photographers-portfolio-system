@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, send_from_directory
+from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
 
 from routes.auth import auth_bp
@@ -19,8 +19,28 @@ def create_app():
   app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
   app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 
-  frontend_url = os.environ.get('FRONTEND_URL', 'http://localhost:5000')
-  CORS(app, origins=[frontend_url, 'http://localhost:5000', 'http://localhost:3000', 'http://127.0.0.1:5000'], supports_credentials=True)
+  default_origins = [
+    'http://localhost:5000',
+    'http://localhost:3000',
+    'http://127.0.0.1:5000'
+  ]
+  frontend_url = os.environ.get('FRONTEND_URL', '').strip()
+  if frontend_url:
+    default_origins.append(frontend_url)
+
+  cors_env = os.environ.get('CORS_ORIGINS', '').strip()
+  if cors_env:
+    cors_origins = [o.strip() for o in cors_env.split(',') if o.strip()]
+  else:
+    cors_origins = list(dict.fromkeys(default_origins))
+
+  CORS(
+    app,
+    origins=cors_origins,
+    supports_credentials=True,
+    allow_headers=['Content-Type', 'Authorization'],
+    methods=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+  )
 
   app.register_blueprint(auth_bp, url_prefix='/api/auth')
   app.register_blueprint(photographers_public_bp, url_prefix='/api/photographers')
@@ -31,12 +51,28 @@ def create_app():
   def health():
     return {'status': 'ok', 'service': 'Pixora API'}
 
+  @app.route('/api/version')
+  def version():
+    return {
+      'service': 'Pixora API',
+      'version': '1.1.0',
+      'features': [
+        'account_deactivate',
+        'account_reactivate',
+        'booking_accept_decline',
+        'customer_profile'
+      ]
+    }
+
   @app.route('/')
   def index():
     return send_from_directory(FRONTEND_DIR, 'index.html')
 
   @app.route('/<path:path>')
   def serve_frontend(path):
+    if path.startswith('api/') or path == 'api':
+      return jsonify({'error': 'API endpoint not found'}), 404
+
     file_path = FRONTEND_DIR / path
     if file_path.exists() and file_path.is_file():
       return send_from_directory(FRONTEND_DIR, path)

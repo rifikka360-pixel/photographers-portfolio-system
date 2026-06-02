@@ -30,6 +30,7 @@ photographers-portfolio-system/
 2. Open **SQL Editor** and run:
    - `supabase_schema.sql` (full setup), **or**
    - `supabase_migration_auth.sql` if tables already exist (adds login columns)
+   - `migrations/add_account_deactivation.sql` for account deactivate/reactivate (adds `is_active`, `deactivated_at`)
 3. Go to **Authentication → Providers → Email** → turn **Email** **ON** (optional — login now works via Flask JWT even if this stays off)
 6. Copy your credentials from **Project Settings → API**:
    - Project URL → `SUPABASE_URL`
@@ -108,26 +109,46 @@ See `Pixora-PRD.md` for the complete API reference.
 
 ## Deployment
 
-### Backend (Railway / Render)
+### Local vs hosted (important)
 
-1. Push to GitHub
-2. Create a new service pointing to the `backend/` directory
-3. Set environment variables from `.env.example`
-4. Start command: `python app.py`
+| Piece | Local (`127.0.0.1:5000`) | Hosted (Workers.dev / Vercel) |
+|--------|---------------------------|-------------------------------|
+| Frontend | Served by Flask | Cloudflare Workers / static host |
+| API | Same machine (`config.js` uses local origin) | Railway (`config.js` sets `PIXORA_API_URL`) |
+| Database | Your Supabase project | **Same** Supabase project (same `.env` keys on Railway) |
 
-### Frontend (Vercel)
+Data is shared. If deactivate works locally but a profile still appears on the hosted site, **Railway is running old backend code** without the `is_active` filter. Push latest code and **redeploy Railway**.
 
-For production, deploy the `frontend/` folder to Vercel and update the API base URL in `frontend/js/api.js`:
+Verify after deploy:
 
-```javascript
-const API_BASE = 'https://your-backend.railway.app'
+```bash
+curl https://YOUR-RAILWAY-URL/api/version
+curl https://YOUR-RAILWAY-URL/api/photographers/search
 ```
 
-Or set `window.PIXORA_API_URL` before loading `api.js`.
+Search should not include photographers with `is_active: false` in Supabase.
+
+### Backend (Railway / Render)
+
+1. Push **latest** code to GitHub
+2. Service root: `backend/` (uses `railway.toml` + gunicorn)
+3. Set the **same** `SUPABASE_*` variables as local `backend/.env`
+4. Redeploy after every backend change
+5. Check `GET /api/version` includes `account_deactivate`
+
+### Frontend (Cloudflare Workers / Vercel)
+
+Deploy the `frontend/` folder. `config.js` auto-uses Railway on non-localhost hosts.
+
+Redeploy Workers after frontend changes:
+
+```bash
+cd frontend && npx wrangler deploy
+```
 
 ### Supabase
 
-Use the same Supabase project for both local and production. Update `FRONTEND_URL` in backend env to your Vercel URL for CORS.
+One project for local and production. Run `migrations/add_account_deactivation.sql` once so `is_active` / `deactivated_at` exist.
 
 ## Security Notes
 

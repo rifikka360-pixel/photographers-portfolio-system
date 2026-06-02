@@ -45,6 +45,19 @@
     </div>
   </main>
 
+  <!-- Reactivation prompt -->
+  <div id="reactivation-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <h3 class="text-xl font-bold mb-2">Reactivate your account?</h3>
+      <p id="reactivation-message" class="text-gray-600 text-sm mb-4"></p>
+      <p class="text-xs text-gray-500 mb-6">Your profile and data are preserved. Photographers will appear in search again after reactivation.</p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button type="button" id="reactivation-confirm-btn" class="btn-primary flex-1">Yes, reactivate my account</button>
+        <button type="button" id="reactivation-cancel-btn" class="btn-outline flex-1">Not now</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>

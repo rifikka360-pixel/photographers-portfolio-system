@@ -1315,6 +1315,26 @@ body {
 
 .hidden { display: none !important; }
 
+.danger-zone {
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.danger-zone-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #991b1b;
+  margin-bottom: 0.5rem;
+}
+
+.danger-zone-text {
+  font-size: 0.875rem;
+  color: #7f1d1d;
+  line-height: 1.5;
+}
+
 /* ============================================================
    Customer Dashboard — Premium Interactive Layout
    ============================================================ */
