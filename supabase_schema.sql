@@ -132,3 +132,4 @@ CREATE POLICY "Users can delete own portfolio images"
 --
 -- Migration for existing databases (run once if profiles table already exists):
 -- ALTER TABLE profiles ADD COLUMN IF NOT EXISTS profile_image_url TEXT DEFAULT '';
+-- See migrations/add_search_filters.sql for advanced search filter tables.

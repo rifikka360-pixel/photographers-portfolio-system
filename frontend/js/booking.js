@@ -16,10 +16,11 @@ async function loadPhotographerProfile () {
   const content = document.getElementById('profile-content')
 
   try {
-    const [profile, packages, portfolio] = await Promise.all([
+    const [profile, packages, portfolio, filterOpts] = await Promise.all([
       apiRequest(`/api/photographers/${id}`),
       apiRequest(`/api/photographers/${id}/packages`),
-      apiRequest(`/api/photographers/${id}/portfolio`)
+      apiRequest(`/api/photographers/${id}/portfolio`),
+      apiRequest('/api/photographers/filters').catch(() => ({ features: [] }))
     ])
 
     loading?.classList.add('hidden')
@@ -34,6 +35,7 @@ async function loadPhotographerProfile () {
 
     renderHeroAvatar(p.profile_image_url, p.full_name)
     renderProfilePhoto(p.profile_image_url)
+    renderProfileFeatures(p.features || [], filterOpts.features || [], p)
 
     photographerPackages = packages.packages || []
     portfolioImages = portfolio.images || []
@@ -87,6 +89,33 @@ function renderProfilePhoto (url) {
     img.classList.add('hidden')
     placeholder.classList.remove('hidden')
   }
+}
+
+function renderProfileFeatures (featureKeys, allFeatures, profile) {
+  const wrap = document.getElementById('profile-features')
+  if (!wrap) return
+
+  const items = featureKeys.map(key => {
+    const feat = allFeatures.find(f => f.key === key)
+    return feat ? `<span class="home-photo-feature-tag">${feat.icon} ${feat.label}</span>` : ''
+  }).filter(Boolean)
+
+  const meta = []
+  if (profile.specialty) meta.push(`Specialty: ${profile.specialty.replace('_', ' ')}`)
+  if (profile.studio_type) meta.push(`Studio: ${profile.studio_type.replace('_', ' ')}`)
+  if (profile.years_experience) meta.push(`${profile.years_experience} years experience`)
+  if (profile.has_studio) meta.push('Dedicated studio')
+
+  if (!items.length && !meta.length) {
+    wrap.classList.add('hidden')
+    return
+  }
+
+  wrap.classList.remove('hidden')
+  wrap.innerHTML = `
+    ${meta.length ? `<p class="text-sm text-gray-500 mb-2">${meta.join(' · ')}</p>` : ''}
+    ${items.length ? `<div class="home-photo-card-features">${items.join('')}</div>` : ''}
+  `
 }
 
 function parseDeliverables (description) {

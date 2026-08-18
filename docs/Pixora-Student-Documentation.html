@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixora — User & Technical Documentation (Student Edition)</title>
+  <style>
+    :root {
+      --primary: #1a202c;
+      --secondary: #4a5568;
+      --accent: #805ad5;
+      --accent-light: #faf5ff;
+      --bg: #f7fafc;
+      --card-bg: #ffffff;
+      --text: #2d3748;
+      --text-muted: #718096;
+      --border: #e2e8f0;
+      --code-bg: #edf2f7;
+      --success: #38a169;
+      --part-a: #3182ce;
+      --part-b: #805ad5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 40px 48px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .project-badge {
+      display: inline-block;
+      background-color: var(--accent-light);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .meta-info { color: var(--text-muted); font-size: 0.95rem; }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-top: 36px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--secondary);
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      color: var(--secondary);
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    p { margin-bottom: 14px; }
+
+    ul, ol { margin-left: 24px; margin-bottom: 18px; }
+    li { margin-bottom: 6px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .code-block, .flow-diagram, pre.file-tree {
+      background-color: var(--code-bg);
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      white-space: pre;
+      line-height: 1.45;
+    }
+
+    .tip-box {
+      background-color: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 18px 0;
+    }
+
+    .tip-box h4 { color: var(--accent); margin-bottom: 6px; }
+    .tip-box p:last-child { margin-bottom: 0; }
+
+    .currency-highlight {
+      font-weight: bold;
+      color: #b7791f;
+      background-color: #fefcbf;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .part-header {
+      margin: 48px 0 28px;
+      padding: 20px 24px;
+      border-radius: 8px;
+      color: white;
+    }
+
+    .part-header.part-a { background: linear-gradient(135deg, #3182ce, #2c5282); }
+    .part-header.part-b { background: linear-gradient(135deg, #805ad5, #553c9a); }
+
+    .part-header h2 {
+      color: white;
+      border: none;
+      margin: 0 0 6px;
+      padding: 0;
+      font-size: 1.6rem;
+    }
+
+    .part-header p { margin: 0; opacity: 0.95; font-size: 0.95rem; }
+
+    nav.toc {
+      background: var(--bg);
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin: 24px 0 32px;
+      border: 1px solid var(--border);
+    }
+
+    nav.toc h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      border: none;
+      padding: 0;
+    }
+
+    nav.toc ul { list-style: none; margin-left: 0; }
+    nav.toc > ul > li { margin-bottom: 10px; font-weight: 600; color: var(--primary); }
+    nav.toc ul ul { margin: 6px 0 0 16px; font-weight: normal; }
+    nav.toc a { color: var(--accent); text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+
+    .status-pending { color: #d69e2e; font-weight: 600; }
+    .status-confirmed { color: var(--success); font-weight: 600; }
+    .status-declined { color: #e53e3e; font-weight: 600; }
+
+    .print-hint {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 10px;
+      background: #ebf8ff;
+      border: 1px dashed #90cdf4;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #2c5282;
+    }
+
+    footer.doc-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-hint { display: none; }
+      nav.toc a { color: var(--text); text-decoration: none; }
+      h2 { page-break-after: avoid; }
+      .part-header { page-break-before: always; }
+      .part-header:first-of-type { page-break-before: auto; }
+      table { font-size: 0.85rem; }
+      tr { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .container { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <span class="project-badge">School Project — Complete Documentation</span>
+    <h1>Pixora</h1>
+    <p class="meta-info">Photographer Marketplace for Sri Lanka · User Guide + Technical Guide · Version 1.1</p>
+  </header>
+
+  <p class="print-hint">
+    <strong>Print or save as PDF:</strong> Press <kbd>Ctrl+P</kbd> (Windows/Linux) or <kbd>Cmd+P</kbd> (Mac) → choose “Save as PDF”.
+  </p>
+
+  <p>
+    <strong>Pixora</strong> is a website that connects photographers with customers in <strong>Sri Lanka</strong>.
+    Prices are in <span class="currency-highlight">Rs. (LKR)</span>. Payment happens <strong>offline</strong> (cash or bank transfer) — the website does not take card payments.
+  </p>
+
+  <nav class="toc" id="toc">
+    <h2>Table of Contents</h2>
+    <ul>
+      <li><a href="#part-a">Part A — User Guide</a>
+        <ul>
+          <li><a href="#a1">1. Browsing without login</a></li>
+          <li><a href="#a2">2. Account types</a></li>
+          <li><a href="#a3">3. Register & login</a></li>
+          <li><a href="#a4">4. Customer guide</a></li>
+          <li><a href="#a5">5. Photographer guide</a></li>
+          <li><a href="#a6">6. Booking flow</a></li>
+          <li><a href="#a7">7. Troubleshooting</a></li>
+        </ul>
+      </li>
+      <li><a href="#part-b">Part B — Technical Guide</a>
+        <ul>
+          <li><a href="#b1">1. Three-layer architecture</a></li>
+          <li><a href="#b2">2. Booking process (code path)</a></li>
+          <li><a href="#b3">3. Folder structure</a></li>
+          <li><a href="#b4">4. Frontend & backend</a></li>
+          <li><a href="#b5">5. JWT authentication</a></li>
+          <li><a href="#b6">6. Database tables</a></li>
+          <li><a href="#b7">7. API endpoints</a></li>
+          <li><a href="#b8">8. Setup, deployment & security</a></li>
+          <li><a href="#b9">9. Glossary</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ==================== PART A ==================== -->
+  <div class="part-header part-a" id="part-a">
+    <h2>Part A — User Guide</h2>
+    <p>For customers, photographers, and visitors. No programming knowledge needed.</p>
+  </div>
+
+  <h2 id="a1">1. What can you do without logging in?</h2>
+  <p>Think of the home page like a shop window — you can look, but you cannot buy (book) until you have an account.</p>
+  <table>
+    <thead><tr><th>You can…</th><th>You cannot…</th></tr></thead>
+    <tbody>
+      <tr><td>See photographers on the home page</td><td>Book a session</td></tr>
+      <tr><td>Filter by district (Colombo, Kandy, etc.)</td><td>See your booking history</td></tr>
+      <tr><td>Sort by price or rating</td><td>Manage a photographer profile</td></tr>
+      <tr><td>Open a photographer’s profile (photos, packages)</td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="tip-box">
+    <h4>Tip</h4>
+    <p>To book someone, register as a <strong>Customer</strong> (Section 3).</p>
+  </div>
+
+  <h2 id="a2">2. The two types of accounts</h2>
+  <p>When you register, you pick one role. One email = one role.</p>
+  <table>
+    <thead><tr><th>Role</th><th>Best for…</th><th>After login</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Customer</strong></td><td>People hiring a photographer</td><td>Customer Dashboard</td></tr>
+      <tr><td><strong>Photographer</strong></td><td>People offering photo services</td><td>Photographer Dashboard</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Password:</strong> at least 8 characters.</li>
+    <li><strong>District:</strong> helps customers find photographers in their area.</li>
+  </ul>
+
+  <h2 id="a3">3. How to register, log in, and log out</h2>
+  <h3>Register</h3>
+  <ol>
+    <li>Open <code>register.html</code>.</li>
+    <li>Enter full name, email, password, district, and role.</li>
+    <li>Click <strong>Create Account</strong>.</li>
+    <li>Go to <code>login.html</code> and sign in.</li>
+  </ol>
+  <h3>Log in</h3>
+  <ol>
+    <li>Open <code>login.html</code>.</li>
+    <li>Enter email and password.</li>
+    <li>You are sent to the correct dashboard (customer or photographer).</li>
+  </ol>
+  <h3>Log out</h3>
+  <p>Use the <strong>Logout</strong> button on your dashboard.</p>
+
+  <h2 id="a4">4. Customer guide — step by step</h2>
+  <h3>4.1 Find a photographer</h3>
+  <ol>
+    <li>Go to <code>index.html</code> (home page).</li>
+    <li>Choose a <strong>district</strong> and <strong>sort</strong> option if you want.</li>
+    <li>Click a photographer card to open their profile.</li>
+  </ol>
+  <h3>4.2 Book a session</h3>
+  <ol>
+    <li>On the profile page, read <strong>packages</strong> (name, description, price in Rs.).</li>
+    <li>Pick a package and an <strong>event date</strong> (today or later).</li>
+    <li>Click to book — you must be logged in as a Customer.</li>
+    <li>Status starts as <span class="status-pending">Pending</span>.</li>
+  </ol>
+  <h3>4.3 Booking statuses</h3>
+  <table>
+    <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="status-pending">Pending</span></td><td>Waiting for photographer to accept or decline</td></tr>
+      <tr><td><span class="status-confirmed">Confirmed</span></td><td>Photographer accepted — arrange payment offline</td></tr>
+      <tr><td><span class="status-declined">Declined</span></td><td>Photographer said no — try another date or photographer</td></tr>
+    </tbody>
+  </table>
+  <h3>4.4 Deactivate account (optional)</h3>
+  <p>From the dashboard you can deactivate your account. You can <strong>reactivate within 30 days</strong> by logging in again. After 30 days, you may need a new account.</p>
+
+  <h2 id="a5">5. Photographer guide — step by step</h2>
+  <h3>5.1 Profile</h3>
+  <p>In the <strong>Profile</strong> tab: write a bio, check name and district, optionally upload a profile photo.</p>
+  <h3>5.2 Packages</h3>
+  <p>In the <strong>Packages</strong> tab: add name, description, and price in Rs. (must be greater than zero). Customers see these on your public profile.</p>
+  <h3>5.3 Portfolio</h3>
+  <p>In the <strong>Portfolio</strong> tab: upload jpg/png/webp images. They appear on your public profile. Delete any you no longer want.</p>
+  <h3>5.4 Bookings</h3>
+  <table>
+    <thead><tr><th>Button</th><th>When to use</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Accept</strong></td><td>You are free on that date and agree to the package</td></tr>
+      <tr><td><strong>Decline</strong></td><td>You are busy or cannot do the job</td></tr>
+    </tbody>
+  </table>
+  <p>After accept, talk to the customer offline about payment and meeting place.</p>
+  <h3>5.5 Deactivate</h3>
+  <p>Deactivated photographers do not appear in search. Reactivate within 30 days by logging in.</p>
+
+  <h2 id="a6">6. Booking flow (both sides)</h2>
+  <div class="flow-diagram">Customer  →  Books package + date on Pixora
+                ↓
+Pixora      →  Booking status = PENDING
+                ↓
+Photographer →  Accept or Decline on dashboard
+                ↓
+     ┌─────────┴─────────┐
+     ▼                   ▼
+ CONFIRMED           DECLINED
+     ↓
+Customer pays photographer OFFLINE (cash / bank)
+     ↓
+Photo shoot happens (outside Pixora)</div>
+  <p><strong>Remember:</strong> Pixora tracks booking status only — not money.</p>
+
+  <h2 id="a7">7. Common problems & pages</h2>
+  <table>
+    <thead><tr><th>Problem</th><th>What to try</th></tr></thead>
+    <tbody>
+      <tr><td>Invalid email or password</td><td>Check spelling and caps lock; use registered email</td></tr>
+      <tr><td>Cannot book</td><td>Log in as Customer first</td></tr>
+      <tr><td>Photographer missing from search</td><td>They may have deactivated; change district filter</td></tr>
+      <tr><td>Upload failed</td><td>Use smaller jpg/png/webp file</td></tr>
+      <tr><td>Deactivated account</td><td>Reactivate on login if within 30 days</td></tr>
+    </tbody>
+  </table>
+  <h3>Website pages</h3>
+  <table>
+    <thead><tr><th>Page</th><th>File</th><th>Who uses it</th></tr></thead>
+    <tbody>
+      <tr><td>Home / search</td><td>index.html</td><td>Everyone</td></tr>
+      <tr><td>Register</td><td>register.html</td><td>New users</td></tr>
+      <tr><td>Login</td><td>login.html</td><td>Returning users</td></tr>
+      <tr><td>Public profile</td><td>photographer-profile.html</td><td>Everyone</td></tr>
+      <tr><td>Customer dashboard</td><td>customer-dashboard.html</td><td>Customers</td></tr>
+      <tr><td>Photographer dashboard</td><td>photographer-dashboard.html</td><td>Photographers</td></tr>
+    </tbody>
+  </table>
+  <h3>Safety tips</h3>
+  <ul>
+    <li>Do not share your password.</li>
+    <li>Meet clients in safe, public places.</li>
+    <li>Pixora does not verify every user — be careful with offline payments.</li>
+  </ul>
+
+  <!-- ==================== PART B ==================== -->
+  <div class="part-header part-b" id="part-b">
+    <h2>Part B — Technical Guide</h2>
+    <p>For school reports, vivas, and demos. Explains how Pixora is built.</p>
+  </div>
+
+  <h2 id="b1">1. Big picture — three layers</h2>
+  <p>Imagine a restaurant:</p>
+  <table>
+    <thead><tr><th>Layer</th><th>Name</th><th>Job</th><th>Technology</th></tr></thead>
+    <tbody>
+      <tr><td>Front of house</td><td>Frontend</td><td>What users see and click</td><td>HTML, CSS (Tailwind), JavaScript</td></tr>
+      <tr><td>Kitchen</td><td>Backend (API)</td><td>Rules, validation, database access</td><td>Python Flask</td></tr>
+      <tr><td>Pantry</td><td>Database + storage</td><td>Saves users, bookings, photos</td><td>Supabase (PostgreSQL + Storage)</td></tr>
+    </tbody>
+  </table>
+  <div class="flow-diagram">  [ Browser: HTML + JavaScript ]
+            |
+            |  HTTP requests (JSON)
+            v
+  [ Flask API: Python on Railway or localhost ]
+            |
+            |  supabase-py client
+            v
+  [ Supabase: PostgreSQL tables + portfolio-images bucket ]</div>
+  <p><strong>Important:</strong> The browser never talks to the database directly. Only Flask does, using a secret <strong>service role key</strong> on the server.</p>
+
+  <h2 id="b2">2. What happens when a customer books?</h2>
+  <ol>
+    <li>Customer on <code>photographer-profile.html</code> picks package + date.</li>
+    <li><code>booking.js</code> calls <code>apiRequest()</code> in <code>api.js</code>.</li>
+    <li>Request: <code>POST /api/bookings</code> with header <code>Authorization: Bearer &lt;JWT&gt;</code>.</li>
+    <li><code>bookings.py</code> checks: valid token, user is customer, future date, package belongs to photographer.</li>
+    <li>New row in <code>bookings</code> table with status <code>Pending</code>.</li>
+    <li>Photographer sees it via <code>GET /api/photographer/bookings</code>.</li>
+    <li>Accept → <code>PUT /api/bookings/{id}/accept</code> → status <code>Confirmed</code>.</li>
+  </ol>
+
+  <h2 id="b3">3. Project folder structure</h2>
+  <pre class="file-tree">photographers-portfolio-system/
+├── frontend/              # Website (HTML + JS)
+│   ├── index.html, login.html, register.html
+│   ├── customer-dashboard.html, photographer-dashboard.html
+│   ├── photographer-profile.html
+│   └── js/  (config.js, api.js, auth.js, search.js, booking.js, dashboard.js)
+├── backend/               # Flask API
+│   ├── app.py
+│   ├── routes/  (auth.py, photographers.py, bookings.py)
+│   ├── middleware/auth.py
+│   └── utils/
+├── supabase_schema.sql
+├── migrations/
+└── docs/                  # This file + USER-GUIDE.md, TECHNICAL-GUIDE.md</pre>
+
+  <h2 id="b4">4. Frontend & backend (short)</h2>
+  <h3>Frontend</h3>
+  <ul>
+    <li><code>config.js</code> — API URL (localhost vs Railway).</li>
+    <li><code>api.js</code> — stores JWT in localStorage; adds Bearer token to requests.</li>
+    <li><strong>Vanilla JavaScript</strong> — no React/Next.js (simpler for school projects).</li>
+  </ul>
+  <h3>Backend blueprints</h3>
+  <table>
+    <thead><tr><th>Blueprint</th><th>URL prefix</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>auth_bp</td><td>/api/auth</td><td>Register, login, deactivate, reactivate</td></tr>
+      <tr><td>photographers_public_bp</td><td>/api/photographers</td><td>Search, public profiles</td></tr>
+      <tr><td>photographer_protected_bp</td><td>/api/photographer</td><td>Portfolio, packages (photographer only)</td></tr>
+      <tr><td>bookings_bp</td><td>/api</td><td>Create and manage bookings</td></tr>
+    </tbody>
+  </table>
+  <p>Health: <code>GET /api/health</code> · Version: <code>GET /api/version</code></p>
+
+  <h2 id="b5">5. Authentication — JWT</h2>
+  <p><strong>JWT</strong> (JSON Web Token) is a string the server gives you after correct login.</p>
+  <ol>
+    <li>Client sends email + password to <code>POST /api/auth/login</code>.</li>
+    <li>Server compares password to <code>password_hash</code> in database (not plain text).</li>
+    <li>Server creates JWT with user id, email, role.</li>
+    <li>Frontend saves token and sends it on protected requests.</li>
+    <li><code>middleware/auth.py</code> decodes token — invalid → 401 Unauthorized.</li>
+  </ol>
+  <h3>Account deactivation</h3>
+  <table>
+    <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>is_active</td><td>false = deactivated</td></tr>
+      <tr><td>deactivated_at</td><td>When user deactivated</td></tr>
+    </tbody>
+  </table>
+  <p>Reactivation within <strong>30 days</strong> via <code>POST /api/auth/reactivate</code>. Inactive photographers hidden from search.</p>
+
+  <h2 id="b6">6. Database tables</h2>
+  <table>
+    <thead><tr><th>Table</th><th>Stores</th></tr></thead>
+    <tbody>
+      <tr><td>profiles</td><td>Name, email, role, district, bio, rating, is_active</td></tr>
+      <tr><td>packages</td><td>Service name, description, price_lkr (per photographer)</td></tr>
+      <tr><td>bookings</td><td>Customer, photographer, package, event_date, status</td></tr>
+      <tr><td>portfolio_images</td><td>Image URLs for gallery</td></tr>
+    </tbody>
+  </table>
+  <p>Booking status values: <code>Pending</code>, <code>Confirmed</code>, <code>Declined</code>.</p>
+  <p>Photos: Supabase bucket <code>portfolio-images</code> (public read).</p>
+
+  <h2 id="b7">7. Main API endpoints</h2>
+  <h3>Auth — /api/auth</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Auth?</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>POST</td><td>/register</td><td>No</td><td>Create account</td></tr>
+      <tr><td>POST</td><td>/login</td><td>No</td><td>Returns JWT</td></tr>
+      <tr><td>POST</td><td>/reactivate</td><td>No</td><td>Restore deactivated account</td></tr>
+      <tr><td>POST</td><td>/deactivate</td><td>Yes</td><td>Deactivate own account</td></tr>
+      <tr><td>GET</td><td>/me</td><td>Yes</td><td>Current user profile</td></tr>
+      <tr><td>GET</td><td>/districts</td><td>No</td><td>Sri Lankan districts list</td></tr>
+    </tbody>
+  </table>
+  <h3>Photographers (public)</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td>/api/photographers/search</td></tr>
+      <tr><td>GET</td><td>/api/photographers/{id}</td></tr>
+      <tr><td>GET</td><td>/api/photographers/{id}/packages</td></tr>
+      <tr><td>GET</td><td>/api/photographers/{id}/portfolio</td></tr>
+    </tbody>
+  </table>
+  <h3>Bookings</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Who</th></tr></thead>
+    <tbody>
+      <tr><td>POST</td><td>/api/bookings</td><td>Customer</td></tr>
+      <tr><td>GET</td><td>/api/customer/bookings</td><td>Customer</td></tr>
+      <tr><td>GET</td><td>/api/photographer/bookings</td><td>Photographer</td></tr>
+      <tr><td>PUT</td><td>/api/bookings/{id}/accept</td><td>Photographer</td></tr>
+      <tr><td>PUT</td><td>/api/bookings/{id}/decline</td><td>Photographer</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="b8">8. Setup, deployment & security</h2>
+  <h3>Run locally</h3>
+  <div class="code-block"># 1. Run supabase_schema.sql in Supabase SQL Editor
+# 2. cp backend/.env.example backend/.env  (add your keys)
+# 3. ./run-local.sh
+# Open http://localhost:5000</div>
+  <h3>Environment variables (backend only)</h3>
+  <table>
+    <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>SUPABASE_URL</td><td>Project URL</td></tr>
+      <tr><td>SUPABASE_SERVICE_ROLE_KEY</td><td>Secret — never put in frontend</td></tr>
+      <tr><td>SECRET_KEY</td><td>Signs JWT tokens</td></tr>
+      <tr><td>PORT</td><td>Usually 5000</td></tr>
+    </tbody>
+  </table>
+  <h3>Deployment</h3>
+  <table>
+    <thead><tr><th>Part</th><th>Host</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend</td><td>Cloudflare Workers / Vercel</td></tr>
+      <tr><td>Backend</td><td>Railway / Render</td></tr>
+      <tr><td>Database</td><td>Supabase (same project for local + production)</td></tr>
+    </tbody>
+  </table>
+  <h3>Validation examples</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Password</td><td>Min 8 characters</td></tr>
+      <tr><td>Role</td><td>customer or photographer</td></tr>
+      <tr><td>Price</td><td>Greater than 0</td></tr>
+      <tr><td>Event date</td><td>Not in the past</td></tr>
+      <tr><td>Images</td><td>jpg, jpeg, png, webp</td></tr>
+    </tbody>
+  </table>
+  <h3>Security checklist</h3>
+  <ul>
+    <li>Passwords hashed before storage</li>
+    <li>JWT required on protected routes</li>
+    <li>Customer vs photographer roles enforced in middleware</li>
+    <li>Service role key only on server</li>
+    <li>No online payments in this version</li>
+  </ul>
+  <h3>Out of scope (v1)</h3>
+  <ul>
+    <li>Online payment gateway</li>
+    <li>In-app chat</li>
+    <li>Email notifications for bookings</li>
+    <li>Mobile app</li>
+  </ul>
+
+  <h2 id="b9">9. Glossary</h2>
+  <table>
+    <thead><tr><th>Term</th><th>Simple meaning</th></tr></thead>
+    <tbody>
+      <tr><td>API</td><td>URLs that return JSON data for the website</td></tr>
+      <tr><td>JWT</td><td>Login token sent with each protected request</td></tr>
+      <tr><td>Flask</td><td>Python library for building the API</td></tr>
+      <tr><td>Supabase</td><td>Cloud database + file storage</td></tr>
+      <tr><td>CORS</td><td>Lets hosted frontend call API on another domain</td></tr>
+      <tr><td>LKR</td><td>Sri Lankan Rupee — all prices</td></tr>
+      <tr><td>RLS</td><td>Row Level Security — database access rules</td></tr>
+    </tbody>
+  </table>
+
+  <footer class="doc-footer">
+    Pixora v1.1 · School Project Documentation ·
+    Also available as <code>docs/USER-GUIDE.md</code> and <code>docs/TECHNICAL-GUIDE.md</code>
+  </footer>
+</div>
+
+</body>
+</html>

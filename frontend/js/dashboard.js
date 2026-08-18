@@ -250,7 +250,8 @@ async function loadPhotographerDashboard () {
     loadPhotographerBookings(),
     loadPhotographerPortfolio(),
     loadPhotographerPackages(),
-    loadPhotographerProfile()
+    loadPhotographerProfile(),
+    loadPhotographerStudio()
   ])
 }
 
@@ -352,6 +353,177 @@ async function handleProfileUpdate (e) {
     showAlert('profile-alert', 'Profile updated successfully!', 'success')
   } catch (err) {
     showAlert('profile-alert', err.message)
+  }
+}
+
+let photographerFilterOptions = null
+let photographerSelectedFeatures = new Set()
+let photographerBlockedDates = []
+
+async function loadFilterOptionsForDashboard () {
+  if (photographerFilterOptions) return photographerFilterOptions
+  photographerFilterOptions = await apiRequest('/api/photographers/filters')
+  return photographerFilterOptions
+}
+
+function populateStudioSelects (options) {
+  const specialtySelect = document.getElementById('studio-specialty')
+  const studioTypeSelect = document.getElementById('studio-type')
+
+  if (specialtySelect && specialtySelect.options.length <= 1) {
+    options.specialties.forEach(s => {
+      const opt = document.createElement('option')
+      opt.value = s.key
+      opt.textContent = `${s.icon} ${s.label}`
+      specialtySelect.appendChild(opt)
+    })
+  }
+
+  if (studioTypeSelect && studioTypeSelect.options.length <= 1) {
+    options.studio_types.forEach(s => {
+      const opt = document.createElement('option')
+      opt.value = s.key
+      opt.textContent = `${s.icon} ${s.label}`
+      studioTypeSelect.appendChild(opt)
+    })
+  }
+}
+
+function renderPhotographerFeatureChips () {
+  const container = document.getElementById('photographer-feature-chips')
+  if (!container || !photographerFilterOptions) return
+
+  container.innerHTML = ''
+  photographerFilterOptions.features.forEach(item => {
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = `filter-chip${photographerSelectedFeatures.has(item.key) ? ' filter-chip--active' : ''}`
+    btn.innerHTML = `<span class="filter-chip-icon">${item.icon}</span> ${item.label}`
+    btn.addEventListener('click', () => {
+      if (photographerSelectedFeatures.has(item.key)) {
+        photographerSelectedFeatures.delete(item.key)
+      } else {
+        photographerSelectedFeatures.add(item.key)
+      }
+      renderPhotographerFeatureChips()
+    })
+    container.appendChild(btn)
+  })
+}
+
+function renderBlockedDatesList () {
+  const list = document.getElementById('blocked-dates-list')
+  if (!list) return
+
+  if (!photographerBlockedDates.length) {
+    list.innerHTML = '<p class="text-sm text-gray-400">No blocked dates yet.</p>'
+    return
+  }
+
+  list.innerHTML = photographerBlockedDates.map((date, i) => `
+    <span class="blocked-date-pill">
+      ${formatDate(date)}
+      <button type="button" data-index="${i}" aria-label="Remove blocked date">×</button>
+    </span>
+  `).join('')
+
+  list.querySelectorAll('button[data-index]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      photographerBlockedDates.splice(Number(btn.dataset.index), 1)
+      renderBlockedDatesList()
+    })
+  })
+}
+
+async function loadPhotographerStudio () {
+  const blockInput = document.getElementById('block-date-input')
+  if (blockInput) blockInput.min = getMinDate()
+
+  try {
+    const options = await loadFilterOptionsForDashboard()
+    populateStudioSelects(options)
+
+    const profileData = await apiRequest('/api/auth/me')
+    const profile = profileData.user
+
+    document.getElementById('studio-specialty').value = profile.specialty || ''
+    document.getElementById('studio-type').value = profile.studio_type || ''
+    document.getElementById('studio-years').value = profile.years_experience || ''
+    document.getElementById('studio-has-studio').checked = !!profile.has_studio
+
+    const featuresData = await apiRequest('/api/photographer/features')
+    photographerSelectedFeatures = new Set(featuresData.features || [])
+    renderPhotographerFeatureChips()
+
+    const availData = await apiRequest('/api/photographer/availability')
+    photographerBlockedDates = availData.blocked_dates || []
+    renderBlockedDatesList()
+  } catch (err) {
+    showAlert('studio-alert', err.message)
+  }
+}
+
+async function handleStudioInfoUpdate (e) {
+  e.preventDefault()
+  hideAlert('studio-alert')
+
+  try {
+    await apiRequest('/api/photographer/profile', {
+      method: 'PUT',
+      body: JSON.stringify({
+        specialty: document.getElementById('studio-specialty').value,
+        studio_type: document.getElementById('studio-type').value,
+        years_experience: parseInt(document.getElementById('studio-years').value, 10) || 0,
+        has_studio: document.getElementById('studio-has-studio').checked
+      })
+    })
+    showAlert('studio-alert', 'Studio info saved!', 'success')
+  } catch (err) {
+    showAlert('studio-alert', err.message)
+  }
+}
+
+async function handleSaveFeatures () {
+  hideAlert('studio-alert')
+  try {
+    await apiRequest('/api/photographer/features', {
+      method: 'PUT',
+      body: JSON.stringify({ features: [...photographerSelectedFeatures] })
+    })
+    showAlert('studio-alert', 'Features saved! Clients can now filter by your skills.', 'success')
+  } catch (err) {
+    showAlert('studio-alert', err.message)
+  }
+}
+
+function handleAddBlockedDate () {
+  const input = document.getElementById('block-date-input')
+  const date = input?.value
+  if (!date) {
+    showAlert('studio-alert', 'Please select a date to block')
+    return
+  }
+  if (photographerBlockedDates.includes(date)) {
+    showAlert('studio-alert', 'This date is already blocked')
+    return
+  }
+  photographerBlockedDates.push(date)
+  photographerBlockedDates.sort()
+  input.value = ''
+  renderBlockedDatesList()
+  hideAlert('studio-alert')
+}
+
+async function handleSaveAvailability () {
+  hideAlert('studio-alert')
+  try {
+    await apiRequest('/api/photographer/availability', {
+      method: 'PUT',
+      body: JSON.stringify({ blocked_dates: photographerBlockedDates })
+    })
+    showAlert('studio-alert', 'Availability calendar saved!', 'success')
+  } catch (err) {
+    showAlert('studio-alert', err.message)
   }
 }
 
@@ -585,6 +757,10 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('profile-photo-remove-btn')?.addEventListener('click', handleProfilePhotoRemove)
       document.getElementById('portfolio-form')?.addEventListener('submit', handlePortfolioUpload)
       document.getElementById('package-form')?.addEventListener('submit', handlePackageCreate)
+      document.getElementById('studio-info-form')?.addEventListener('submit', handleStudioInfoUpdate)
+      document.getElementById('save-features-btn')?.addEventListener('click', handleSaveFeatures)
+      document.getElementById('add-blocked-date-btn')?.addEventListener('click', handleAddBlockedDate)
+      document.getElementById('save-availability-btn')?.addEventListener('click', handleSaveAvailability)
       document.getElementById('deactivate-account-btn')?.addEventListener('click', handleDeactivateAccount)
     }
   }

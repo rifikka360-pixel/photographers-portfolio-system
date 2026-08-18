@@ -77,27 +77,108 @@
         <p class="home-hero-currency opacity-0 animate-hero-slide-up-delay-2">All prices in Sri Lankan Rupees (LKR)</p>
       </div>
 
-      <!-- Floating Glass Search Bar -->
+      <!-- Smart Search Hub -->
       <div class="home-search-float max-w-6xl mx-auto px-4">
-        <div class="home-search-glass">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="form-label home-filter-label" for="filter-district">District</label>
-              <select id="filter-district" class="form-input home-filter-input"></select>
+        <div class="home-search-glass home-search-hub">
+          <!-- Primary search row -->
+          <div class="search-hub-primary">
+            <div class="search-hub-input-wrap">
+              <svg class="search-hub-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input
+                type="search"
+                id="filter-query"
+                class="search-hub-input"
+                placeholder="Search by name, style, or keyword…"
+                autocomplete="off"
+              >
             </div>
-            <div>
-              <label class="form-label home-filter-label" for="filter-sort">Sort By</label>
-              <select id="filter-sort" class="form-input home-filter-input">
-                <option value="high_ranking">High Ranking</option>
-                <option value="cheapest">Cheapest</option>
-                <option value="most_preferred">Most Preferred</option>
-              </select>
+            <div class="search-hub-quick-fields">
+              <div class="search-hub-field">
+                <label class="form-label home-filter-label" for="filter-district">District</label>
+                <select id="filter-district" class="form-input home-filter-input"></select>
+              </div>
+              <div class="search-hub-field">
+                <label class="form-label home-filter-label" for="filter-available-date">Available On</label>
+                <input type="date" id="filter-available-date" class="form-input home-filter-input" min="">
+              </div>
+              <div class="search-hub-field">
+                <label class="form-label home-filter-label" for="filter-sort">Sort</label>
+                <select id="filter-sort" class="form-input home-filter-input">
+                  <option value="high_ranking">Top Rated</option>
+                  <option value="cheapest">Best Price</option>
+                  <option value="most_preferred">Most Booked</option>
+                  <option value="most_experienced">Most Experienced</option>
+                  <option value="newest">Newest</option>
+                </select>
+              </div>
             </div>
-            <div class="flex items-end">
-              <button id="search-btn" type="button" class="btn-primary home-search-btn w-full">
-                Search Photographers
-                <svg class="w-4 h-4 ml-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <div class="search-hub-actions">
+              <button type="button" id="toggle-filters-btn" class="search-hub-toggle" aria-expanded="false">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                Smart Filters
+                <span id="active-filter-count" class="search-hub-badge hidden">0</span>
               </button>
+              <button id="search-btn" type="button" class="btn-primary home-search-btn">
+                Discover
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Advanced filter panel -->
+          <div id="advanced-filters-panel" class="advanced-filters-panel hidden" aria-hidden="true">
+            <div class="advanced-filters-grid">
+              <!-- Specialty -->
+              <div class="filter-section">
+                <h4 class="filter-section-title">Specialty</h4>
+                <div id="filter-specialty-chips" class="filter-chip-grid"></div>
+              </div>
+
+              <!-- Studio -->
+              <div class="filter-section">
+                <h4 class="filter-section-title">Studio & Setup</h4>
+                <div id="filter-studio-chips" class="filter-chip-grid"></div>
+                <label class="filter-checkbox-label mt-3">
+                  <input type="checkbox" id="filter-has-studio" class="filter-checkbox">
+                  <span>Has dedicated studio space</span>
+                </label>
+              </div>
+
+              <!-- Equipment & Techniques -->
+              <div class="filter-section filter-section--wide">
+                <h4 class="filter-section-title">Equipment & Techniques</h4>
+                <div id="filter-equipment-chips" class="filter-chip-grid"></div>
+              </div>
+
+              <!-- Services -->
+              <div class="filter-section filter-section--wide">
+                <h4 class="filter-section-title">Creative Services</h4>
+                <div id="filter-service-chips" class="filter-chip-grid"></div>
+              </div>
+
+              <!-- Price & Rating -->
+              <div class="filter-section">
+                <h4 class="filter-section-title">Budget (LKR)</h4>
+                <div class="filter-range-row">
+                  <input type="number" id="filter-price-min" class="form-input home-filter-input" placeholder="Min" min="0" step="1000">
+                  <span class="filter-range-sep">—</span>
+                  <input type="number" id="filter-price-max" class="form-input home-filter-input" placeholder="Max" min="0" step="1000">
+                </div>
+              </div>
+
+              <div class="filter-section">
+                <h4 class="filter-section-title">Minimum Rating</h4>
+                <div id="filter-rating-chips" class="filter-chip-grid filter-chip-grid--rating">
+                  <button type="button" class="filter-chip" data-rating="">Any</button>
+                  <button type="button" class="filter-chip" data-rating="4">4+ ★</button>
+                  <button type="button" class="filter-chip" data-rating="4.5">4.5+ ★</button>
+                  <button type="button" class="filter-chip" data-rating="5">5 ★</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="advanced-filters-footer">
+              <button type="button" id="clear-advanced-filters" class="btn-outline text-sm">Clear All Filters</button>
             </div>
           </div>
         </div>
@@ -121,10 +202,22 @@
         <button type="button" class="home-badge" data-district="Galle">
           <span class="home-badge-icon">🏖️</span> Galle
         </button>
+        <button type="button" class="home-badge home-badge--feature" data-feature="drone_videography">
+          <span class="home-badge-icon">🚁</span> Drone
+        </button>
+        <button type="button" class="home-badge home-badge--feature" data-feature="gimbal_videography">
+          <span class="home-badge-icon">🎬</span> Gimbal Video
+        </button>
+        <button type="button" class="home-badge home-badge--specialty" data-specialty="wedding">
+          <span class="home-badge-icon">💒</span> Wedding
+        </button>
         <button type="button" class="home-badge home-badge--all" data-district="">
-          <span class="home-badge-icon">✨</span> All Districts
+          <span class="home-badge-icon">✨</span> All
         </button>
       </div>
+
+      <!-- Active filter pills -->
+      <div id="active-filters-bar" class="active-filters-bar hidden"></div>
 
       <div class="home-results-header">
         <h2 class="home-results-title">Photographers</h2>

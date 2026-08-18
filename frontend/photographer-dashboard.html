@@ -32,6 +32,7 @@
       <button class="tab-btn active" data-tab="tab-bookings">Bookings</button>
       <button class="tab-btn" data-tab="tab-portfolio">Portfolio</button>
       <button class="tab-btn" data-tab="tab-packages">Packages</button>
+      <button class="tab-btn" data-tab="tab-studio">Studio & Skills</button>
       <button class="tab-btn" data-tab="tab-profile">Profile</button>
     </div>
 
@@ -76,6 +77,65 @@
         <button type="submit" class="btn-primary">Add Package</button>
       </form>
       <div id="packages-list"></div>
+    </div>
+
+    <!-- Studio & Skills Tab -->
+    <div id="tab-studio" class="tab-panel hidden">
+      <div id="studio-alert" class="alert hidden mb-4"></div>
+
+      <div class="card p-6 mb-6">
+        <h3 class="font-semibold text-lg mb-1">Photography Specialty & Studio</h3>
+        <p class="text-sm text-gray-500 mb-6">Help clients find you through smart filters on the home page.</p>
+
+        <form id="studio-info-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          <div>
+            <label class="form-label">Primary Specialty</label>
+            <select name="specialty" id="studio-specialty" class="form-input">
+              <option value="">Select specialty…</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Studio Type</label>
+            <select name="studio_type" id="studio-type" class="form-input">
+              <option value="">Select studio type…</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Years of Experience</label>
+            <input type="number" name="years_experience" id="studio-years" class="form-input" min="0" max="50" placeholder="e.g. 5">
+          </div>
+          <div class="flex items-end">
+            <label class="filter-checkbox-label">
+              <input type="checkbox" id="studio-has-studio" class="filter-checkbox">
+              <span>I have a dedicated studio space</span>
+            </label>
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="btn-primary">Save Studio Info</button>
+          </div>
+        </form>
+
+        <h4 class="font-semibold mb-3">Equipment & Creative Services</h4>
+        <p class="text-sm text-gray-500 mb-4">Select the techniques and services you offer — clients can filter by these.</p>
+        <div id="photographer-feature-chips" class="filter-chip-grid mb-6"></div>
+        <button type="button" id="save-features-btn" class="btn-primary">Save Features</button>
+      </div>
+
+      <div class="card p-6">
+        <h3 class="font-semibold text-lg mb-1">Availability Calendar</h3>
+        <p class="text-sm text-gray-500 mb-4">Block dates when you're unavailable. Clients searching by date will only see you when you're free.</p>
+
+        <div class="flex flex-wrap gap-3 items-end mb-4">
+          <div>
+            <label class="form-label">Block a Date</label>
+            <input type="date" id="block-date-input" class="form-input" min="">
+          </div>
+          <button type="button" id="add-blocked-date-btn" class="btn-outline">Add Blocked Date</button>
+        </div>
+
+        <div id="blocked-dates-list" class="flex flex-wrap gap-2"></div>
+        <button type="button" id="save-availability-btn" class="btn-primary mt-6">Save Availability</button>
+      </div>
     </div>
 
     <!-- Profile Tab -->

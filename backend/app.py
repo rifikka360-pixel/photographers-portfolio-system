@@ -60,7 +60,10 @@ def create_app():
         'account_deactivate',
         'account_reactivate',
         'booking_accept_decline',
-        'customer_profile'
+        'customer_profile',
+        'advanced_search_filters',
+        'feature_tags',
+        'availability_calendar'
       ]
     }
 

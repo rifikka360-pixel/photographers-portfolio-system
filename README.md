@@ -2,6 +2,16 @@
 
 Pixora is a dual-sided marketplace connecting freelance photographers with clients across Sri Lanka. Browse portfolios, compare LKR pricing, and book photography sessions with offline payment settlement.
 
+## Documentation (school-friendly)
+
+| Guide | Audience | File |
+|-------|----------|------|
+| **User guide** | Customers, photographers, visitors | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) |
+| **Technical guide** | Students explaining how the system works | [docs/TECHNICAL-GUIDE.md](docs/TECHNICAL-GUIDE.md) |
+| **Print / PDF (both guides)** | Submission or printing | [docs/Pixora-Student-Documentation.html](docs/Pixora-Student-Documentation.html) — open in browser → Print → Save as PDF |
+
+For full product specs see `Pixora-PRD.md` and `Pixora-Documentation.md`.
+
 ## Tech Stack
 
 | Layer | Technology |
